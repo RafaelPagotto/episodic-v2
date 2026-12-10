@@ -105,7 +105,7 @@ function StartWatchingCard({ item }: { item: StartWatchingItem }) {
   return (
     <Link
       aria-label={`Start watching ${item.showTitle} at ${episodeCode}`}
-      className="poster-link group/start relative min-w-0 [&_.poster-surface::after]:hidden"
+      className="poster-link group/start relative min-w-0"
       href={item.detailHref}
     >
       <div className="poster-surface aspect-[2/3] bg-secondary">
@@ -126,9 +126,11 @@ function StartWatchingCard({ item }: { item: StartWatchingItem }) {
         {posterUrl ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none invisible absolute inset-0 z-10 flex items-center justify-center bg-black/50 p-2 text-center text-xs font-medium leading-snug text-white group-hover/start:visible group-focus-visible/start:visible [@media(hover:none)]:visible [@media(pointer:coarse)]:visible"
+            className="pointer-events-none invisible absolute inset-0 flex items-center justify-center p-2 text-center text-xs font-medium leading-snug group-hover/start:visible group-focus-visible/start:visible [@media(hover:none)]:visible [@media(pointer:coarse)]:visible"
           >
-            <span className="max-h-full overflow-hidden break-words">{item.showTitle}</span>
+            <span className="max-h-full min-w-0 overflow-hidden break-words rounded-sm bg-card px-1.5 py-1 text-card-foreground">
+              {item.showTitle}
+            </span>
           </span>
         ) : null}
       </div>
@@ -179,15 +181,8 @@ function ContinueWatchingCard({
   return (
     <Card className={cn("overflow-hidden", item.isFaded && FADED_SHOW_CARD_CLASS_NAME)}>
       <CardContent className="flex items-center gap-3 p-3 sm:p-4">
-        <div className="group/continue relative w-20 shrink-0 [&_.poster-surface::after]:hidden">
+        <div className="group/continue relative w-20 shrink-0">
           <ContinuePoster item={item} />
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute inset-0 z-10 rounded-md bg-black/50",
-              !pending && "invisible group-hover/continue:visible group-focus-within/continue:visible [@media(hover:none)]:visible [@media(pointer:coarse)]:visible",
-            )}
-          />
           <Button
             aria-label={pending ? `Marking ${item.title} ${nextEpisodeLabel} watched` : `Mark ${item.title} ${nextEpisodeLabel} watched`}
             aria-busy={pending}

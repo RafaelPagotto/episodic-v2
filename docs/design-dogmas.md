@@ -14,7 +14,7 @@ Attention is limited. Every label, symbol, visual effect and interruption asks f
 
 Simplicity requires judgment. Removing an explanation that prevents accidental data loss would make the screen smaller while making the experience worse. Removing two symbols that communicate the same watched state can make the interface easier to understand. We seek the least visual and behavioral complexity that still communicates what people need.
 
-An element's usefulness depends on its context. A vignette on a clickable poster can communicate that navigation is available. Applying it to a poster that leads nowhere makes that same visual treatment misleading. A familiar effect should carry a dependable meaning wherever it appears.
+An element's usefulness depends on its context. The pink hover outline on a poster means that the poster opens another page. Artwork without a link has no hover outline. A familiar effect should carry a dependable meaning wherever it appears.
 
 ## Make interaction honest
 
@@ -22,7 +22,7 @@ The interface should make clear what can be done, what is happening and what has
 
 Predictability reduces the need to relearn the website. Equivalent actions should share language, symbols and behavior. Shared components help preserve that agreement, but consistency also requires understanding the purpose of an interaction. A whole checkbox option card can reasonably activate its option; unrelated blank space beside a field label should not focus that field.
 
-Current applications include underlining clickable titles, using a subtle vignette only on posters that navigate, and changing a form field's existing border color to show focus. These communicate interaction without adding redundant outlines or halos. Faded cards share one treatment and restore visibility immediately on hover or keyboard focus so their contents and controls remain usable. These are established patterns to reuse and evaluate through their purpose, rather than visual recipes to apply indiscriminately.
+Current applications include underlining clickable titles and changing a form field's existing border color to show focus. Poster links use a 1px inset outline in the theme's primary pink on pointer hover. The outline is drawn above the artwork across all clickable posters, including Start Watching. It follows the poster edge without shifting the layout or darkening the artwork. Keyboard focus uses the existing 2px focus ring. Faded cards share one treatment and restore visibility immediately on hover or keyboard focus so their contents and controls remain usable.
 
 ## Give appearance a purpose
 
@@ -30,7 +30,7 @@ Visual hierarchy helps people distinguish content, locate controls and understan
 
 Shadows are useful because they suggest depth without movement. They can separate elements from the background and each other, or direct attention to something important, while the mechanism creating that separation stays unobtrusive. Their value comes from the clarity they provide.
 
-Decorative glows and interface gradients add attention without useful information and do not belong in Episodic. A functional treatment needs a specific explanation of what it communicates. The subtle radial vignette on a clickable poster is such an application: it signals navigation, stays confined to the artwork and leaves badges and controls above it. This justification does not extend to other gradients merely because they look appealing.
+Decorative glows and interface gradients add attention without useful information and do not belong in Episodic. A functional treatment needs a specific explanation of what it communicates.
 
 Color can communicate selection, progress, favourites, errors and consequential actions. Poster artwork and supplied third-party branding have their own visual character. Existing blur treatments are acceptable for now; further use should be judged by readability, clarity and the attention it consumes.
 
@@ -61,9 +61,9 @@ Dashboard Upcoming Episodes uses up to four columns according to available conte
 
 Dashboard section headings link to a full collection when a meaningful destination exists: Continue Watching opens Library filtered to Watching, and Start Watching opens Watchlist. A persistent chevron, underline on hover or keyboard focus, and a 44px-high target communicate and support navigation. Only the heading link is interactive, not the empty space across the section. The links remain available in empty states and replace a separate Watchlist button. Upcoming Episodes remains a plain heading because it has no equivalent destination.
 
-Dashboard Start Watching fits up to twelve poster columns within the 1,152px content limit. Posters keep their 2:3 ratio and use smaller columns as space permits; empty columns retain their space so a short watchlist does not enlarge the artwork. Hover or keyboard focus reveals the show title at the centre of the poster over a 50% opaque black overlay, keeping the text fully opaque. This replaces the vignette on these posters so the darkening does not stack. Touch devices show this title treatment without requiring hover so the navigation target remains identifiable.
+Dashboard Start Watching fits up to twelve poster columns within the 1,152px content limit. Posters keep their 2:3 ratio and use smaller columns as space permits; empty columns retain their space so a short watchlist does not enlarge the artwork. Hover or keyboard focus reveals the show title on a compact solid label at the centre of the poster. The label background keeps the title legible over any artwork. Touch devices show the title without requiring hover so the navigation target remains identifiable.
 
-Continue Watching posters share a hover and keyboard-focus area with their watched action. Both reveal together over the same 50% opaque black overlay, replacing the vignette; moving onto the button keeps the overlay visible. Touch devices keep the action and overlay visible, and saving keeps both visible until the request settles. The poster remains a navigation link and the watched button remains a separate tracking action.
+Continue Watching reveals its watched button when the poster area is hovered or contains keyboard focus. Moving onto the button keeps it visible. Touch devices show the action without hover, and saving keeps it visible until the request settles. The poster is a navigation link and the watched button is a separate tracking action.
 
 The Continue Watching poster action uses a compact 33px square with a 15px icon
 to leave more of the small artwork visible. This local density trade-off reduces
