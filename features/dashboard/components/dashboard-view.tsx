@@ -126,7 +126,7 @@ function StartWatchingCard({ item }: { item: StartWatchingItem }) {
         {posterUrl ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none invisible absolute inset-0 flex items-center justify-center p-2 text-center text-xs font-medium leading-snug group-hover/start:visible group-focus-visible/start:visible [@media(hover:none)]:visible [@media(pointer:coarse)]:visible"
+            className="pointer-events-none invisible absolute inset-0 flex items-center justify-center p-2 text-center text-xs font-medium leading-snug group-focus-visible/start:visible [@media_(hover:hover)_and_(pointer:fine)]:group-hover/start:visible"
           >
             <span className="max-h-full min-w-0 overflow-hidden break-words rounded-sm bg-card px-1.5 py-1 text-card-foreground">
               {item.showTitle}
