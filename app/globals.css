@@ -120,6 +120,30 @@
     @apply relative isolate overflow-hidden rounded-md;
   }
 
+  .start-watching-posters {
+    --poster-gap: 0.75rem;
+    --poster-min-width: 5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--poster-gap);
+  }
+
+  .start-watching-posters > .poster-link {
+    flex: 0 0 min(100%, var(--poster-min-width));
+  }
+
+  @supports (flex-basis: calc(100% / round(down, 2px / 1px, 1))) {
+    .start-watching-posters {
+      /* Size posters by the number of columns that fit, even when a row is short. */
+      --poster-columns: max(1, round(down, (100cqi + var(--poster-gap)) / (var(--poster-min-width) + var(--poster-gap)), 1));
+    }
+
+    .start-watching-posters > .poster-link {
+      flex-basis: calc((100% + var(--poster-gap)) / var(--poster-columns) - var(--poster-gap));
+    }
+  }
+
   @media (hover: hover) and (pointer: fine) {
     a.poster-link[href]:hover:not(:focus-visible)::after {
       content: "";

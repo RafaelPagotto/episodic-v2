@@ -57,11 +57,13 @@ Primary navigation stays within easy reach at the bottom of small-screen layouts
 
 Library cards keep their four actions together in one row. Below 640px, those controls use 36px height, 16px icons and equal flexible widths capped at 44px. This makes the relationship between actions clearer and reduces card height while preserving every action, accessible name and safeguard. The smaller touch targets are a deliberate density trade-off to review on narrow phones. At larger widths, the existing 44px controls remain; this sizing is local to Library card actions.
 
+Dashboard library stats center each row. A short final row uses the same tile width as the rows above it.
+
 Dashboard Upcoming Episodes uses up to four columns according to available content width, with fewer columns in narrower containers to preserve readable episode information.
 
 Dashboard section headings link to a full collection when a meaningful destination exists: Continue Watching opens Library filtered to Watching, and Start Watching opens Watchlist. A persistent chevron, underline on hover or keyboard focus, and a 44px-high target communicate and support navigation. Only the heading link is interactive, not the empty space across the section. The links remain available in empty states and replace a separate Watchlist button. Upcoming Episodes remains a plain heading because it has no equivalent destination.
 
-Dashboard Start Watching fits up to twelve poster columns within the 1,152px content limit. Posters keep their 2:3 ratio and use smaller columns as space permits; empty columns retain their space so a short watchlist does not enlarge the artwork. Fine-pointer hover or keyboard focus reveals the show title on a compact solid label at the centre of the poster. The label background keeps the title legible over any artwork. Touch interaction leaves the artwork unobstructed. Each poster link has an accessible name that includes the show title and episode, and missing artwork uses the show title as its visible fallback.
+Dashboard Start Watching fits up to twelve poster columns within the 1,152px content limit. Each row is centered, and short rows use the same poster size as full rows. Posters keep their 2:3 ratio as the available width changes. Fine-pointer hover or keyboard focus reveals the show title on a compact solid label at the centre of the poster. The label background keeps the title legible over any artwork. Touch interaction leaves the artwork unobstructed. Each poster link has an accessible name that includes the show title and episode, and missing artwork uses the show title as its visible fallback.
 
 Continue Watching reveals its watched button when the poster area is hovered or contains keyboard focus. Moving onto the button keeps it visible. Touch devices show the action without hover, and saving keeps it visible until the request settles. The poster is a navigation link and the watched button is a separate tracking action.
 

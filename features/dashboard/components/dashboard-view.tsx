@@ -347,7 +347,7 @@ export function DashboardView({ data }: DashboardViewProps) {
   return (
     <div className="flex min-w-0 flex-col gap-6 [container-type:inline-size]">
       <section aria-label="Library summary">
-        <LibrarySummaryTiles summary={data.summary} />
+        <LibrarySummaryTiles centerRows summary={data.summary} />
       </section>
 
       <section aria-labelledby="continue-watching-heading" className="space-y-4">
@@ -432,7 +432,7 @@ export function DashboardView({ data }: DashboardViewProps) {
             </CardContent>
           </Card>
         ) : (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,5rem),1fr))] gap-3">
+          <div className="start-watching-posters">
             {data.startWatching.map((item) => (
               <StartWatchingCard key={item.tmdbId} item={item} />
             ))}

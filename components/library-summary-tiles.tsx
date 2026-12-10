@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import type { DashboardSummary } from "@/features/dashboard";
+import { cn } from "@/lib/utils";
 
 type SummaryTileProps = {
   icon: ComponentType<{ className?: string }>;
@@ -12,6 +13,7 @@ type SummaryTileProps = {
 
 type LibrarySummaryTilesProps = {
   summary: DashboardSummary;
+  centerRows?: boolean;
 };
 
 function SummaryTile({ icon: Icon, label, value }: SummaryTileProps) {
@@ -33,9 +35,14 @@ function SummaryTile({ icon: Icon, label, value }: SummaryTileProps) {
   );
 }
 
-export function LibrarySummaryTiles({ summary }: LibrarySummaryTilesProps) {
+export function LibrarySummaryTiles({ summary, centerRows = false }: LibrarySummaryTilesProps) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-7">
+    <div className={cn(
+      "gap-2",
+      centerRows
+        ? "flex flex-wrap justify-center [--summary-columns:2] sm:[--summary-columns:3] lg:[--summary-columns:7] [&>*]:basis-[calc((100%+0.5rem)/var(--summary-columns)-0.5rem)]"
+        : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7",
+    )}>
       <SummaryTile icon={ListPlus} label="Total shows" value={summary.totalShows} />
       <SummaryTile icon={Play} label="Watching" value={summary.watchingCount} />
       <SummaryTile icon={ListChecks} label="Caught up" value={summary.caughtUpCount} />
