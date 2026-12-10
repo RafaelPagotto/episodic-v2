@@ -122,7 +122,7 @@
 
   .start-watching-posters {
     --poster-gap: 0.75rem;
-    --poster-min-width: 5rem;
+    --poster-width: min(100%, 5rem);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -130,17 +130,85 @@
   }
 
   .start-watching-posters > .poster-link {
-    flex: 0 0 min(100%, var(--poster-min-width));
+    flex: 0 0 var(--poster-width);
   }
 
-  @supports (flex-basis: calc(100% / round(down, 2px / 1px, 1))) {
-    .start-watching-posters {
-      /* Size posters by the number of columns that fit, even when a row is short. */
-      --poster-columns: max(1, round(down, (100cqi + var(--poster-gap)) / (var(--poster-min-width) + var(--poster-gap)), 1));
-    }
+  .start-watching-posters > .poster-link:last-child {
+    /* A single row puts all of its unused space after its last poster. */
+    margin-inline-end: max(0px, 100% + var(--poster-gap) - var(--poster-count) * (var(--poster-width) + var(--poster-gap)));
+  }
 
-    .start-watching-posters > .poster-link {
-      flex-basis: calc((100% + var(--poster-gap)) / var(--poster-columns) - var(--poster-gap));
+  /* Each threshold fits another 5rem poster and its 0.75rem gap. */
+  @container (min-width: 0px) {
+    .start-watching-posters {
+      --poster-columns: 1;
+      --poster-width: calc((100% + var(--poster-gap)) / var(--poster-columns) - var(--poster-gap));
+    }
+  }
+
+  @container (min-width: 10.75rem) {
+    .start-watching-posters {
+      --poster-columns: 2;
+    }
+  }
+
+  @container (min-width: 16.5rem) {
+    .start-watching-posters {
+      --poster-columns: 3;
+    }
+  }
+
+  @container (min-width: 22.25rem) {
+    .start-watching-posters {
+      --poster-columns: 4;
+    }
+  }
+
+  @container (min-width: 28rem) {
+    .start-watching-posters {
+      --poster-columns: 5;
+    }
+  }
+
+  @container (min-width: 33.75rem) {
+    .start-watching-posters {
+      --poster-columns: 6;
+    }
+  }
+
+  @container (min-width: 39.5rem) {
+    .start-watching-posters {
+      --poster-columns: 7;
+    }
+  }
+
+  @container (min-width: 45.25rem) {
+    .start-watching-posters {
+      --poster-columns: 8;
+    }
+  }
+
+  @container (min-width: 51rem) {
+    .start-watching-posters {
+      --poster-columns: 9;
+    }
+  }
+
+  @container (min-width: 56.75rem) {
+    .start-watching-posters {
+      --poster-columns: 10;
+    }
+  }
+
+  @container (min-width: 62.5rem) {
+    .start-watching-posters {
+      --poster-columns: 11;
+    }
+  }
+
+  @container (min-width: 68.25rem) {
+    .start-watching-posters {
+      --poster-columns: 12;
     }
   }
 

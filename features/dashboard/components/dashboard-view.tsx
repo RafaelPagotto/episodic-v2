@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 import { LibrarySummaryTiles } from "@/components/library-summary-tiles";
 import {
@@ -432,7 +432,10 @@ export function DashboardView({ data }: DashboardViewProps) {
             </CardContent>
           </Card>
         ) : (
-          <div className="start-watching-posters">
+          <div
+            className="start-watching-posters"
+            style={{ "--poster-count": data.startWatching.length } as CSSProperties}
+          >
             {data.startWatching.map((item) => (
               <StartWatchingCard key={item.tmdbId} item={item} />
             ))}
